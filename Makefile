@@ -5,7 +5,7 @@ MAKEFLAGS += --warn-undefined-variables
 build_cmd := latexmk -pdf -use-make --aux-directory=build
 pdfjam_cmd := pdfjam --vanilla
 
-formats=a5 a6 f26
+formats=a5 a6 a7 f26
 documents=$(basename $(wildcard *.tex))
 languages=de en
 
