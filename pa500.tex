@@ -1,0 +1,197 @@
+\documentclass[twoside,open=any,titlepage=false]{scrbook}
+
+\usepackage[includeheadfoot]{inlay}
+\usepackage{lastpage}
+
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{tcolorbox}
+\usepackage{menukeys}
+\usepackage{multirow}
+
+\RedeclareSectionCommand[beforeskip=0pt]{chapter}
+
+\addtokomafont{pagefoot}{\tiny}
+\clearpairofpagestyles
+\lehead{\translate{Inlay Title}}
+\rehead{\pagemark/\pageref*{LastPage}}
+\lohead{\translate{Inlay Title}}
+\rohead{\pagemark/\pageref*{LastPage}}
+\lefoot*{\inlaySourceURL}
+\refoot*{\inlaySourceRevision}
+\lofoot*{\inlaySourceURL}
+\rofoot*{\inlaySourceRevision}
+
+% Solarized Light, as in bandplan.tex. Base2 is the alternate background.
+\definecolor{base2}{RGB}{238,232,213}
+\definecolor{hintGreen}{RGB}{133,153,0}
+\definecolor{warningRed}{RGB}{220,50,47}
+
+\tcbset{
+	admonition/.style={
+		sharp corners,
+		boxrule=0pt, leftrule=1mm,
+		colback=base2,
+		boxsep=0pt,
+		left=0.5em, right=0.5em, top=0.3em, bottom=0.3em,
+		before skip=.5\baselineskip, after skip=.5\baselineskip,
+	}
+}
+\newtcolorbox{hint}{admonition, colframe=hintGreen}
+\newtcolorbox{warning}{admonition, colframe=warningRed}
+
+\newcommand*{\led}[2]{\textcolor{#1}{$\bullet$}~\translate{#2}}
+\newcommand*{\ledOff}{\led{black}{Off}}
+\newcommand*{\ledGreen}{\led{green!50!black}{Green}}
+\newcommand*{\ledYellow}{\led{yellow!75!orange}{Yellow}}
+\newcommand*{\ledRed}{\led{red}{Red}}
+\newcommand*{\ledBlue}{\led{blue!75!white}{Blue}}
+
+\deftranslation[to=English]{Inlay Title}{PA500 Field~Guide}
+\deftranslation[to=German]{Inlay Title}{PA500 Behelf}
+
+\begin{document}
+\frontmatter
+\inlaytitlepage*{PA500}
+
+\chapter{Scope}
+This guide covers PA500 hardware revision~v2.8.
+It assumes you power the PA500 with a 4S~LiFePO$_4$ battery and use interface mode~2.
+
+\smallskip
+In this mode, the PA500 selects the band automatically and uses RF-VOX to control PTT.
+
+\smallskip
+The limits and specifications come from the 2021 PA500 manual (version~2.3)
+and tests on the unit owned by Christian HB9HOX.
+
+\smallskip
+The guide simplifies some details for field use.
+
+\mainmatter
+\renewcommand*{\chapterpagestyle}{scrheadings}
+\chapter{Start the PA500}
+\begin{enumerate}
+	\item \textbf{Connect the antenna and radio}
+
+	      Keep the radio and PA500 off.
+
+	      Use 50\,$\Omega$ coaxial cable.
+
+	\item \textbf{Connect the DC power supply}
+
+	      Use a 12--16\,V DC supply rated for 10\,A.
+
+	      Check polarity before connecting DC power. The PA500 has no reverse polarity protection.
+
+	\item \textbf{Set up the radio}
+
+	      Set the RF output power to 1\,W.
+
+	      Turn off the radio's tuner (ATU).
+
+	\item \textbf{Start and arm the PA500}
+
+	      Hold \keys{BAND + BYPASS} until \emph{PWR/PTT} turns white.
+	      Then tap \keys{BYPASS}. The blue \emph{BYP} LED stays off.
+
+	\item \textbf{Enable fully automatic tuning}
+
+	      If the green \emph{ON} LED is off, tap \keys{AUTO}.
+\end{enumerate}
+
+\begin{hint}
+	\keys{BYPASS}
+
+	\smallskip
+	\textbf{Tap} to arm or bypass the PA500.
+	The blue \emph{BYP} LED blinks in bypass mode and stays off when the PA500 is armed.
+
+	% TODO Explain how to tell whether the LEDs show SWR or PWR.
+	\textbf{Hold} to switch between SWR and PWR.
+\end{hint}
+
+\chapter{Tune the PA500s' ATU}\label{sec:tune}
+Follow these steps after start of operation, and after every band change.
+
+\begin{enumerate}
+	\item \textbf{Set the radio's RF output power to 1\,W}
+	\item \textbf{Send a steady carrier and check SWR}
+
+	      Wait for the tuner to settle. Then read the SWR from the PA500's LEDs.
+\end{enumerate}
+
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+	LED        & SWR      & Action                      \\
+	\midrule
+	\ledGreen  & $<1.5$   & Go to card~\ref{sec:drive}. \\
+	\ledYellow & 1.5--2.5 & Retune at 1\,W.             \\
+	\ledRed    & $>2.5$   & Stop transmitting.          \\
+\end{tabularx}
+
+\begin{warning}
+	\textbf{If the SWR LED stays yellow or red, stop transmitting.}
+
+	\smallskip
+	Check the band, antenna, and coaxial cable.
+\end{warning}
+
+\chapter{Set the radio's output power}\label{sec:drive}
+
+Proceed only if the SWR is below 1.5 (green LED).
+
+\begin{enumerate}
+	\item \textbf{Switch the display to PWR}
+	\item \textbf{Send a steady carrier and check power}
+
+	      Read the PA500's output power from its LEDs.
+\end{enumerate}
+
+\begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+	LED        & PA500 output & Action                         \\
+	\midrule
+	\ledOff    & $<10$\,W     & Check that the PA500 is armed. \\
+	\ledGreen  & 10--$<25$\,W & Increase power.                \\
+	\ledYellow & 25--40\,W    & Keep this setting.             \\
+	\ledRed    & $>40$\,W     & Reduce power.                  \\
+\end{tabularx}
+
+\begin{warning}
+	\textbf{Stop increasing drive power at 3\,W or when the yellow LED lights up, which\-ever comes first.}
+
+	\smallskip
+	This guide assumes a 3\,W drive limit.
+\end{warning}
+
+\begin{enumerate}[resume]
+	\item \textbf{Operate your radio}
+
+	      Check the power regularly. Do not raise power to chase peaks, especially on SSB.
+\end{enumerate}
+
+\begin{warning}
+	For CW, AM, FM, or digital modes, transmit for at most \textbf{3 minutes
+		total in any 6-minute period}.
+
+	Reduce power for long digital transmissions.
+\end{warning}
+
+\chapter{Troubleshooting}
+
+\begin{warning}
+	If the LEDs flash as shown below or the PA500 switches to bypass mode, stop transmitting.
+\end{warning}
+
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}p{4em}l>{\raggedright\arraybackslash}X@{}}
+	LEDs                                                       & Condition         & Action                                                                                    \\
+	\midrule
+	\ledYellow                                                 & 60--70\,$^\circ$C & \multirow{2}{=}{Let the PA500 cool in the shade. Keep the heat sink clear.}               \\
+	\ledYellow\newline\ledRed                                  & $>70\,^\circ$C    &                                                                                           \\
+	\midrule
+	\ledBlue\newline\ledGreen\newline\ledYellow\newline\ledRed & Overload          & Check the radio's power setting and the antenna. If the PA500 trips again, stop using it. \\
+\end{tabularx}
+
+% TODO check and change automatic mode
+\end{document}
