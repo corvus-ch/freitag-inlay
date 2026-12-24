@@ -32,6 +32,10 @@
 		vmargin=5mm,
 	}{geometry}
 
+	\KOMAoption{headings}{normal}
+	\ifdefined\chapter
+		\RedeclareSectionCommand[beforeskip=0pt]{chapter}
+	\fi
 	\renewcommand{\inlay@pageformat}{f26}
 }
 
@@ -89,7 +93,8 @@
 	}{geometry}
 
 	\KOMAoption{fontsize}{8pt}
-	\KOMAoption{headings}{normal}
+	\KOMAoption{headings}{small}
+	\renewcommand{\baselinestretch}{0.9}
 	\setlength{\footheight}{1em}
 	\renewcommand{\inlay@pageformat}{a7}
 }
