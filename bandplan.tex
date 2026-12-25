@@ -16,11 +16,14 @@
 \newcommand*{\bandheight}{\strip@pt\dimexpr0.03521126761\dimexpr\textheight - 1.2cm\relax\relax}
 \makeatother
 
+\setlength{\leftmargini}{1em}
+\setlength{\leftmarginii}{1em}
+
 \newcommand{\assignment}[3]{\draw [#1] (0em, \bandtranslate{#2}) rectangle (0.5em, \bandtranslate{#3});}
 \newcommand{\bandlower}{}
 \newcommand{\bandtranslate}[1]{\fpeval{\bandheight cm - (#1 - \bandlower) * \bandscale}}
 \newcommand{\bw}[3]{\draw [#1] (0.5em, \bandtranslate{#2}) rectangle (1.25em, \bandtranslate{#3});}
-\newcommand{\freq}[2][mid]{\draw (2.75em, \bandtranslate{#2}) node [#1] {#2};}
+\newcommand{\freq}[2][mid]{\draw (2.75em, \bandtranslate{#2}) node [#1, freq label] {#2};}
 \newcommand{\legend}[3][]{\node (#2) [#2, legend, label={[label distance=1em]0:#3}, #1] {};}
 \newcommand{\mode}[3]{\draw [#1] (1.25em, \bandtranslate{#2}) rectangle (2.75em, \bandtranslate{#3});}
 
@@ -33,8 +36,8 @@
 		\bandspan = \fpeval{#2 - #1};
 		\bandscale = \bandheight / \bandspan;
 	}
-	\freq[start]{#1}
-	\freq[end]{#2}
+	\freq[start,band edge]{#1}
+	\freq[end,band edge]{#2}
 }
 {\end{tikzpicture}\end{minipage}}
 
@@ -68,11 +71,20 @@
 \tikzstyle{secondary} = [fill=base1, line width=1pt, draw=white]
 
 % Label position
+\tikzstyle{freq label} = [xshift=.1em, inner xsep=0pt]
 \tikzstyle{start} = [anchor=north west]
 \tikzstyle{mid} = [anchor=west]
 \tikzstyle{end} = [anchor=south west]
+\tikzstyle{freq above} = [end, inner ysep=0pt]
+\tikzstyle{freq below} = [start, inner ysep=0pt]
+\tikzstyle{band edge} = [inner ysep=.1em]
 
 \tikzstyle{legend} = [minimum size=1.8em]
+\IfPackageLoadedWithOptionsTF{inlay}{a7}{%
+  \tikzstyle{band legend} = [node distance=1.4em]
+}{
+  \tikzstyle{band legend} = [node distance=2em]
+}
 
 \definecolor{base03}{RGB}{0,43,54}
 \definecolor{base02}{RGB}{7,54,66}
@@ -99,7 +111,7 @@
 \inlaytitlepage{Bandplan}
 
 \addsec{\translate{Bandplan Legend}}
-\noindent\begin{tikzpicture}[node distance=1.6em]
+\noindent\begin{tikzpicture}[band legend]
 	\node (modes) {\textbf{\translate{Modes}}};
 	\legend[below=of modes.west, anchor=west]{cw}{\translate{CW}}
 	\legend[below of=cw]{data}{\translate{Data Modes}}
@@ -320,7 +332,7 @@
 	\bw{2700}{21151}{21450}
 
 	\freq{21070}
-	\freq{21110}
+	\freq[freq above]{21110}
 	\freq{21120}
 	\freq[end]{21149}
 	\freq[start]{21151}
@@ -352,7 +364,7 @@
 	\bw{2700}{24931}{24990}
 
 	\freq{24915}
-	\freq{24929}
+	\freq[freq above]{24929}
 	\freq{24931}
 
 	\mode{cw}{24890}{24915}
@@ -379,9 +391,9 @@
 	\bw{2700}{28225}{29000}
 	\bw{6000}{29520}{29700}
 
-	\freq{28070}
+	\freq[freq below]{28070}
 	\freq{28190}
-	\freq{28225}
+	\freq[freq below]{28225}
 	\freq{28320}
 	\freq{29000}
 	\freq{29100}
@@ -389,7 +401,7 @@
 	\freq{29300}
 	\freq[end]{29510}
 	\freq{29520}
-	\freq[end]{29590}
+	\freq[freq above]{29590}
 	\freq{29620}
 
 	\mode{cw}{28000}{28070}
