@@ -10,6 +10,13 @@
 \usepackage{menukeys}
 \usepackage{multirow}
 
+% The kernel selectors expand in bookmarks and accept multiple paragraphs.
+\makeatletter
+\@ifpackagewith{inlay}{de}
+	{\let\bilingual\@secondoftwo}
+	{\let\bilingual\@firstoftwo}
+\makeatother
+
 \addtokomafont{pagefoot}{\tiny}
 \clearpairofpagestyles
 \lehead{\translate{Inlay Title}}
@@ -57,146 +64,234 @@
 \deftranslation[to=English]{Inlay Title}{PA500 Field~Guide}
 \deftranslation[to=German]{Inlay Title}{PA500 Behelf}
 
+\deftranslation[to=German]{Off}{Aus}
+\deftranslation[to=German]{Green}{Grün}
+\deftranslation[to=German]{Yellow}{Gelb}
+\deftranslation[to=German]{Red}{Rot}
+\deftranslation[to=German]{Blue}{Blau}
+
 \begin{document}
 \frontmatter
 \inlaytitlepage*{PA500}
 
-\chapter{Scope}
-This guide covers PA500 hardware revision~v2.8.
-It assumes you power the PA500 with a 4S~LiFePO$_4$ battery and use interface mode~2.
+\chapter{\bilingual{Scope}{Zum Behelf}}
+\bilingual
+{This guide covers PA500 hardware revision~v2.8.
+	It assumes you power the PA500 with a 4S~LiFePO$_4$ battery and use interface mode~2.}
+{Dieser Behelf gilt für den PA500 mit Hardwareversion~v2.8.
+	Er setzt einen 4S-LiFePO$_4$-Akku und Betriebsmodus~2 voraus.}
 
 \smallskip
-In this mode, the PA500 selects the band automatically and uses RF-VOX to control PTT.
+\bilingual
+{In this mode, the PA500 selects the band automatically and uses RF-VOX to control PTT.}
+{In diesem Modus wählt der PA500 das Band automatisch und steuert die PTT über RF-VOX.}
 
 \smallskip
-The limits and specifications come from the 2021 PA500 manual (version~2.3)
-and tests on the unit owned by Christian HB9HOX.
+\bilingual
+{The limits and specifications come from the 2021 PA500 manual (version~2.3)
+	and tests on the unit owned by Christian HB9HOX.}
+{Grenzwerte und technische Daten stammen aus dem PA500-Handbuch von 2021
+	(Version~2.3) und aus Tests am Gerät von Christian~HB9HOX.}
 
 \smallskip
-The guide simplifies some details for field use.
+\bilingual
+{The guide simplifies some details for field use.}
+{Für den Feldeinsatz sind Details vereinfacht.}
 
 \mainmatter
 \renewcommand*{\chapterpagestyle}{scrheadings}
-\chapter{Start the PA500}
+\chapter{\bilingual{Start the PA500}{PA500 einschalten}}
 \begin{enumerate}
-	\item \textbf{Connect the antenna and radio}
+	\item \textbf{\bilingual
+		      {Connect the antenna and radio}
+		      {Antenne und Funkgerät anschliessen}}
 
-	      Keep the radio and PA500 off.
+	      \bilingual
+	      {Keep the radio and PA500 off.
 
-	      Use 50\,$\Omega$ coaxial cable.
+		      Use 50\,$\Omega$ coaxial cable.}
+	      {Funkgerät und PA500 ausgeschaltet lassen.
 
-	\item \textbf{Connect the DC power supply}
+		      50\,$\Omega$-Koaxialkabel verwenden.}
 
-	      Use a 12--16\,V DC supply rated for 10\,A.
+	\item \textbf{\bilingual
+		      {Connect the DC power supply}
+		      {Stromversorgung anschliessen}}
 
-	      Check polarity before connecting DC power. The PA500 has no reverse polarity protection.
+	      \bilingual
+	      {Use a 12--16\,V DC supply rated for 10\,A.
 
-	\item \textbf{Set up the radio}
+		      Check polarity before connecting DC power. The PA500 has no reverse polarity protection.}
+	      {12--16\,V DC, für 10\,A ausgelegt.
 
-	      Set the RF output power to 1\,W.
+		      Vor Anschluss Polarität prüfen.
+		      Der PA500 hat keinen Verpolungsschutz.}
 
-	      Turn off the radio's tuner (ATU).
+	\item \textbf{\bilingual{Set up the radio}{Funkgerät einstellen}}
 
-	\item \textbf{Start and arm the PA500}
+	      \bilingual
+	      {Set the RF output power to 1\,W.
 
-	      Hold \keys{BAND + BYPASS} until \emph{PWR/PTT} turns white.
-	      Then tap \keys{BYPASS}. The blue \emph{BYP} LED stays off.
+		      Turn off the radio's tuner (ATU).}
+	      {Sendeleistung auf 1\,W stellen.
 
-	\item \textbf{Enable fully automatic tuning}
+		      Internen Antennentuner (ATU) ausschalten.}
 
-	      If the green \emph{ON} LED is off, tap \keys{AUTO}.
+	\item \textbf{\bilingual
+		      {Start and arm the PA500}
+		      {PA500 einschalten und aktivieren}}
+
+	      \bilingual
+	      {Hold \keys{BAND + BYPASS} until \emph{PWR/PTT} turns white.
+		      Then tap \keys{BYPASS}. The blue \emph{BYP} LED stays off.}
+	      {\keys{BAND + BYPASS} halten, bis \emph{PWR/PTT} weiss leuchtet.
+		      Danach \keys{BYPASS} antippen. Die blaue \emph{BYP}-LED bleibt aus.}
+
+	\item \textbf{\bilingual
+		      {Enable fully automatic tuning}
+		      {ATU-Vollautomatik einschalten}}
+
+	      \bilingual
+	      {If the green \emph{ON} LED is off, tap \keys{AUTO}.}
+	      {Ist die grüne \emph{ON}-LED aus, \keys{AUTO} antippen.}
 \end{enumerate}
 
 \begin{hint}
 	\keys{BYPASS}
 
 	\smallskip
-	\textbf{Tap} to arm or bypass the PA500.
-	The blue \emph{BYP} LED blinks in bypass mode and stays off when the PA500 is armed.
+	\bilingual
+	{\textbf{Tap} to arm or bypass the PA500.
+		The blue \emph{BYP} LED blinks in bypass mode and stays off when the PA500 is armed.}
+	{\textbf{Antippen} aktiviert den PA500 oder schaltet auf Bypass.
+		Im Bypass blinkt die blaue LED \emph{BYP}, bei aktivem PA500 bleibt sie aus.}
 
 	% TODO Explain how to tell whether the LEDs show SWR or PWR.
-	\textbf{Hold} to switch between SWR and PWR.
+	\bilingual
+	{\textbf{Hold} to switch between SWR and PWR.}
+	{\textbf{Halten} wechselt zwischen SWR und PWR.}
 \end{hint}
 
-\chapter{Tune the PA500s' ATU}\label{sec:tune}
-Follow these steps after start of operation, and after every band change.
+\chapter{\bilingual{Tune the PA500s' ATU}{ATU des PA500 abstimmen}}\label{sec:tune}
+\bilingual
+{Follow these steps after start of operation, and after every band change.}
+{Nach dem Einschalten und nach jedem Bandwechsel wie folgt vorgehen.}
 
 \begin{enumerate}
-	\item \textbf{Set the radio's RF output power to 1\,W}
-	\item \textbf{Send a steady carrier and check SWR}
+	\item \textbf{\bilingual
+		      {Set the radio's RF output power to 1\,W}
+		      {Funkgerät auf 1\,W Sendeleistung stellen}}
+	\item \textbf{\bilingual
+		      {Send a steady carrier and check SWR}
+		      {Dauerträger senden und SWR prüfen}}
 
-	      Wait for the tuner to settle. Then read the SWR from the PA500's LEDs.
+	      \bilingual
+	      {Wait for the tuner to settle. Then read the SWR from the PA500's LEDs.}
+	      {Abstimmung abwarten.
+		      Danach das SWR an den LEDs des PA500 ablesen.}
 \end{enumerate}
 
 \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
-	LED        & SWR      & Action                      \\
+	LED        & SWR      & \bilingual{Action}{Massnahme}                             \\
 	\midrule
-	\ledGreen  & $<1.5$   & Go to card~\ref{sec:drive}. \\
-	\ledYellow & 1.5--2.5 & Retune at 1\,W.             \\
-	\ledRed    & $>2.5$   & Stop transmitting.          \\
+	\ledGreen  & $<1.5$   & \bilingual{Go to card}{Weiter auf Karte}~\ref{sec:drive}. \\
+	\ledYellow & 1.5--2.5 & \bilingual{Retune at 1\,W.}{Mit 1\,W neu abstimmen.}      \\
+	\ledRed    & $>2.5$   & \bilingual{Stop transmitting.}{Sendung beenden.}          \\
 \end{tabularx}
 
 \begin{warning}
-	\textbf{If the SWR LED stays yellow or red, stop transmitting.}
+	\textbf{\bilingual
+		{If the SWR LED stays yellow or red, stop transmitting.}
+		{Sendung beenden, wenn die SWR-LED gelb oder rot bleibt.}}
 
 	\smallskip
-	Check the band, antenna, and coaxial cable.
+	\bilingual
+	{Check the band, antenna, and coaxial cable.}
+	{Band, Antenne und Koaxialkabel prüfen.}
 \end{warning}
 
-\chapter{Set the radio's output power}\label{sec:drive}
+\chapter{\bilingual{Set the radio's output power}{Sendeleistung einstellen}}\label{sec:drive}
 
-Proceed only if the SWR is below 1.5 (green LED).
+\bilingual
+{Proceed only if the SWR is below 1.5 (green LED).}
+{Nur bei SWR unter 1.5 (grüne LED) fortfahren.}
 
 \begin{enumerate}
-	\item \textbf{Switch the display to PWR}
-	\item \textbf{Send a steady carrier and check power}
+	\item \textbf{\bilingual
+		      {Switch the display to PWR}
+		      {Anzeige auf PWR umschalten}}
+	\item \textbf{\bilingual
+		      {Send a steady carrier and check power}
+		      {Dauerträger senden und Leistung prüfen}}
 
-	      Read the PA500's output power from its LEDs.
+	      \bilingual
+	      {Read the PA500's output power from its LEDs.}
+	      {Ausgangsleistung an den PA500-LEDs ablesen.}
 \end{enumerate}
 
 \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
-	LED        & PA500 output & Action                         \\
+	LED        & \bilingual{output}{Ausgang} & \bilingual{Action}{Massnahme}                         \\
 	\midrule
-	\ledOff    & $<10$\,W     & Check that the PA500 is armed. \\
-	\ledGreen  & 10--$<25$\,W & Increase power.                \\
-	\ledYellow & 25--40\,W    & Keep this setting.             \\
-	\ledRed    & $>40$\,W     & Reduce power.                  \\
+	\ledOff    & $<10$\,W                    & \bilingual{Is the PA500 armed?}{Ist der PA500 aktiv?} \\
+	\ledGreen  & 10--$<25$\,W                & \bilingual{Increase power.}{Sendeleistung erhöhen.}   \\
+	\ledYellow & 25--40\,W                   & \bilingual{Keep this setting.}{So belassen.}          \\
+	\ledRed    & $>40$\,W                    & \bilingual{Reduce power.}{Sendeleistung senken.}      \\
 \end{tabularx}
 
 \begin{warning}
-	\textbf{Stop increasing drive power at 3\,W or when the yellow LED lights up, which\-ever comes first.}
+	\textbf{\bilingual
+		{Stop increasing drive power at 3\,W or when the yellow LED lights up, which\-ever comes first.}
+		{Ansteuerleistung nicht weiter erhöhen, sobald 3\,W erreicht sind oder die gelbe LED leuchtet.}}
 
 	\smallskip
-	This guide assumes a 3\,W drive limit.
+	\bilingual
+	{This guide assumes a 3\,W drive limit.}
+	{Dieser Behelf setzt 3\,W als Obergrenze an.}
 \end{warning}
 
 \begin{enumerate}[resume]
-	\item \textbf{Operate your radio}
+	\item \textbf{\bilingual{Operate your radio}{Funkbetrieb aufnehmen}}
 
-	      Check the power regularly. Do not raise power to chase peaks, especially on SSB.
+	      \bilingual
+	      {Check the power regularly. Do not raise power to chase peaks, especially on SSB.}
+	      {Ausgangsleistung regelmässig prüfen. Vor allem bei SSB nicht für höhere Spitzen erhöhen.}
 \end{enumerate}
 
 \begin{warning}
-	For CW, AM, FM, or digital modes, transmit for at most \textbf{3 minutes
-		total in any 6-minute period}.
+	\bilingual
+	{For CW, AM, FM, or digital modes, transmit for at most \textbf{3 minutes
+			total in any 6-minute period}.
 
-	Reduce power for long digital transmissions.
+		Reduce power for long digital transmissions.}
+	{Bei CW, AM, FM oder digitalen Betriebsarten in \textbf{jedem Zeitraum von 6~Minuten
+			insgesamt höchstens 3~Minuten} senden.
+
+		Bei langen Digitalsendungen die Sendeleistung senken.}
 \end{warning}
 
-\chapter{Troubleshooting}
+\chapter{\bilingual{Troubleshooting}{Fehlersuche}}
 
 \begin{warning}
-	If the LEDs flash as shown below or the PA500 switches to bypass mode, stop transmitting.
+	\bilingual
+	{If the LEDs flash as shown below or the PA500 switches to bypass mode, stop transmitting.}
+	{Sendung beenden, wenn die LEDs wie unten angegeben blinken oder der PA500 auf Bypass schaltet.}
 \end{warning}
 
 \renewcommand{\arraystretch}{1.4}
 \begin{tabularx}{\linewidth}{@{}p{4em}l>{\raggedright\arraybackslash}X@{}}
-	LEDs                                                       & Condition         & Action                                                                                    \\
+	LEDs                                                       & \bilingual{Condition}{Zustand} & \bilingual{Action}{Massnahme} \\
 	\midrule
-	\ledYellow                                                 & 60--70\,$^\circ$C & \multirow{2}{=}{Let the PA500 cool in the shade. Keep the heat sink clear.}               \\
-	\ledYellow\newline\ledRed                                  & $>70\,^\circ$C    &                                                                                           \\
+	\ledYellow                                                 & 60--70\,$^\circ$C              & \multirow{2}{=}{\bilingual
+		{Let the PA500 cool in the shade. Keep the heat sink clear.}
+	{PA500 im Schatten abkühlen lassen. Kühlkörper frei halten.}}                                                               \\
+	\ledYellow\newline\ledRed                                  & $>70\,^\circ$C                 &                               \\
 	\midrule
-	\ledBlue\newline\ledGreen\newline\ledYellow\newline\ledRed & Overload          & Check the radio's power setting and the antenna. If the PA500 trips again, stop using it. \\
+	\ledBlue\newline\ledGreen\newline\ledYellow\newline\ledRed &
+	\bilingual{Overload}{Überlast}                             &
+	\bilingual
+	{Check the radio's power setting and the antenna. If the PA500 trips again, stop using it.}
+	{Sendeleistung am Funkgerät und Antenne prüfen.
+	Löst der Schutz erneut aus, PA500 ausser Betrieb nehmen.}                                                                   \\
 \end{tabularx}
 
 % TODO check and change automatic mode
