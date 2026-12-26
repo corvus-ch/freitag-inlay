@@ -96,6 +96,9 @@
 	\KOMAoption{headings}{small}
 	\renewcommand{\baselinestretch}{0.9}
 	\setlength{\footheight}{1em}
+	\ifdefined\chapter
+		\RedeclareSectionCommand[beforeskip=0pt]{chapter}
+	\fi
 	\renewcommand{\inlay@pageformat}{a7}
 }
 
