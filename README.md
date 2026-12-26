@@ -11,10 +11,9 @@ Custom inlays inspired by the [Freitag F26 Agenda][f26].
 * SOTA log: An amateur radio logbook for Summits on the Air.
 * Band plan: An amateur radio band plan aimed for Swiss operators.
 
-Besides the special format used for the [Freitag F26 Agenda][f26], each inlay is
-also available in **A5** and **A6** size.
-
-Available langauges are English and German.
+All inlays are available in **A5**, **A6**, and the special format used for the
+[Freitag F26 Agenda][f26]. Some documents are also usable as laminated field
+cards. Those are also available in A7. All formats support English and German.
 
 Download ready to use PDFs from [this projects release page][releases].
 
@@ -22,14 +21,16 @@ Download ready to use PDFs from [this projects release page][releases].
 
 You will need:
 
-* A [Freitag F26 Agenda][f26] or any other suitable binder
 * A printer for A4 sized paper
 * A way to cut paper on straight lines
-* An [Atoma][puncher] or regular puncher
 * A PDF from this repository with the `-booklet` suffix
+* For binder inlays, a [Freitag F26 Agenda][f26] or suitable A5 or A6 binder
+  and an [Atoma][puncher] or regular puncher
 
-1. The documents are designed to be printed double-sided.
-   Use short edge binding in your printer settings.
+1. Print double-sided at actual size (100%).
+   Use short-edge binding in your printer settings.
+
+   Start printing on page 2 to skip the title page.
 
    If your printer does not support double-sided printing, you can do it manually.
    First, print all odd pages.
@@ -41,9 +42,9 @@ You will need:
    Think before you start cutting.
    If done in the wrong order, you cut away cut lines you need for a later cut.
 
-3. Stack the sheets in the right order and orientation and punch.
-
-4. Assemble the punched sheets into your binder.
+3. For A7 field cards, laminate the individual cards after cutting.
+   For binder inlays, stack the sheets in the right order and orientation,
+   punch them and put them in your binder.
 
 This work is licensed under a
 [Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
