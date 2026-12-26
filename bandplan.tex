@@ -14,6 +14,20 @@
 \makeatletter
 % TODO Calculate space occupied by title
 \newcommand*{\bandheight}{\strip@pt\dimexpr0.03521126761\dimexpr\textheight - 1.2cm\relax\relax}
+
+% A binder spread starts on an even page, a field card on an odd page.
+\newcommand*{\alignbandpages}{%
+	\if@twoside
+		\cleardoubleevenemptypage
+	\else
+		\clearpage
+		\ifodd\value{page}\else
+			\thispagestyle{empty}
+			\null
+			\clearpage
+		\fi
+	\fi
+}
 \makeatother
 
 \setlength{\leftmargini}{1em}
@@ -137,6 +151,7 @@
 	\legend[below of=primary]{secondary}{\translate{Secondary}}
 \end{tikzpicture}
 
+\alignbandpages
 \addsec{1.8 MHZ (160 m) / 1000 W (100 W)}
 \begin{band}{1810}{2000}
 	\assignment{primary}{1810}{1850}
@@ -429,6 +444,7 @@
 	\end{description}
 \end{bandnotes}
 
+\alignbandpages
 \addsec{50 MHz (6 m) / 100 W}
 \begin{band}{50000}{50900}
 	\assignment{secondary}{50000}{50900}
@@ -490,6 +506,7 @@
 	\mode{rpt}{51200}{51400}
 \end{band}
 
+\alignbandpages
 \addsec{144 MHz (2 m) / 1000 W (50 W)}
 \begin{band}{144.000}{144.975}
 	\assignment{primary}{144.000}{144.975}
@@ -573,6 +590,7 @@
 	\end{itemize}
 \end{bandnotes}
 
+\alignbandpages
 \addsec{430 MHz (70 cm) / 1000 W (50 W)}
 \begin{band}{430.000}{433.000}
 	\assignment{secondary}{430.000}{433.000}
