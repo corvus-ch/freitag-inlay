@@ -4,48 +4,48 @@ MAKEFLAGS += --warn-undefined-variables
 # Internal variables
 build_cmd := latexmk -pdf -use-make --aux-directory=build
 pdfjam_cmd := pdfjam --vanilla
+nup_cmd := $(pdfjam_cmd) --noautoscale true --paper a4paper --nup 2x1 --landscape --signature 4 --twoside --shortedge
 
-formats=a5 a6 f26
+formats=a5 a6 a7 f26
 documents=$(basename $(wildcard *.tex))
 languages=de en
 
+# Document names without .tex that are unsuitable for A7 field cards.
+a7_exclude = dotted gridded sota-log
+a7_documents := $(filter-out $(a7_exclude),$(documents))
+
 # Rules and targets
-.PHONY: all
-all: $(foreach document,$(documents), $(foreach format,$(formats), $(foreach language,$(languages), $(document)-$(format)-$(language)-booklet.pdf)))
+.PHONY: all $(documents) $(formats) $(languages)
+all:
 
-define DOCUMENT_RULE
-.PHONY: $(document)
-$(document): $(addsuffix .pdf, $(addprefix $(document)-, $(foreach format,$(formats), $(addprefix $(format)-, $(languages)))))
-endef
-
-$(foreach document,$(documents), $(eval $(DOCUMENT_RULE) ) )
-
-define FORMAT_RULE
-.PHONY: $(format)
-$(format): $(foreach language,$(languages), $(addsuffix -$(format)-$(language).pdf, $(documents)))
-endef
-
-$(foreach format,$(formats), $(eval $(FORMAT_RULE) ) )
-
-define LANGUAGE_RULE
-.PHONY: $(language)
-$(language): $(foreach format,$(formats), $(addsuffix -$(format)-$(language).pdf, $(documents)))
-endef
-
-$(foreach language,$(languages), $(eval $(LANGUAGE_RULE) ) )
-
+# Register each supported document, format and language under all its targets.
 define BUILD_RULE
-%-$(format)-$(language).pdf : %.tex inlay.sty Makefile
-	$$(build_cmd) -jobname=$$*-$(format)-$(language) -usepretex='\PassOptionsToPackage{$(format), $(language)}{inlay}' $$<
+all: $(1)-booklet.pdf
+$(document) $(format) $(language): $(1).pdf
+
+$(1).pdf: $(document).tex inlay.sty Makefile
+	$$(build_cmd) -jobname=$(1) -usepretex='\PassOptionsToPackage{$(format), $(language)}{inlay}' $$<
+
+$(1)-booklet.pdf: $(1).pdf build/$(1)-nup.pdf Makefile
+	$$(pdfjam_cmd) --rotateoversize true --paper a4paper -o $$@ -- $$< 1 build/$(1)-nup.pdf
 endef
 
-$(foreach format,$(formats), $(foreach language,$(languages), $(eval $(BUILD_RULE))))
+$(foreach format,$(formats), \
+  $(foreach document,$(if $(filter a7,$(format)),$(a7_documents),$(documents)), \
+    $(foreach language,$(languages), \
+      $(eval $(call BUILD_RULE,$(document)-$(format)-$(language))))))
+
+# Pair A7 cards on A5 before the usual two-up pass to get a 2x2 grid on A4.
+# Rotate alternate pairs so the backs line up when flipped on the short edge.
+build/%-pairs.pdf: %.pdf Makefile
+	$(pdfjam_cmd) --noautoscale true --paper a5paper --nup 1x2 --angle 90 --signature 4 --twoside --otheredge -o $@ -- $< 3-
+
+a7_nup := $(foreach language,$(languages),$(patsubst %,build/%-a7-$(language)-nup.pdf,$(a7_documents)))
+$(a7_nup): build/%-nup.pdf: build/%-pairs.pdf Makefile
+	$(nup_cmd) -o $@ -- $<
 
 build/%-nup.pdf: %.pdf Makefile
-	$(pdfjam_cmd) --noautoscale true --nup 2x1 --landscape '--signature' 4 --twoside --shortedge -o $@ -- $< 3-
-
-%-booklet.pdf: %.pdf  build/%-nup.pdf Makefile
-	$(pdfjam_cmd) --rotateoversize true --paper a4paper -o $@ -- $< 1 build/$*-nup.pdf
+	$(nup_cmd) -o $@ -- $< 3-
 
 .PHONY: clean
 clean:

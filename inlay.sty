@@ -46,10 +46,6 @@
 		ignoreall,
 	}{geometry}
 
-	\ofoot*{}
-	\ifoot*{}
-	\cfoot*{}
-
 	\renewcommand{\inlay@pageformat}{a5}
 }
 
@@ -69,13 +65,33 @@
 		twoside,
 	}{geometry}
 
-	\ofoot*{}
-	\ifoot*{}
-	\cfoot*{}
+	\KOMAoption{fontsize}{8pt}
+	\renewcommand{\inlay@pageformat}{a6}
+}
+
+\DeclareOption{a7}{\PassOptionsToPackage{
+		resetpaper,
+		reset,
+		paper=a6paper,
+		ignoreall,
+		% layout=a7paper % does not work
+		layoutwidth=74mm, % a7width
+		layoutheight=105mm, % a7height
+		layouthoffset=15.5mm, % (a6width - a7width) / 2
+		layoutvoffset=21.5mm, % (a6height - a7height) / 2
+		vmargin={3mm, 3mm},
+		textwidth=65mm,
+		footskip=12pt,
+		headheight=1em,
+		headsep=1mm,
+		showcrop,
+		twoside=false,
+	}{geometry}
 
 	\KOMAoption{fontsize}{8pt}
-	\addtokomafont{section}{\Large}
-	\renewcommand{\inlay@pageformat}{a6}
+	\KOMAoption{headings}{normal}
+	\setlength{\footheight}{1em}
+	\renewcommand{\inlay@pageformat}{a7}
 }
 
 \DeclareOption{en}{
@@ -96,6 +112,11 @@
 % ----------
 
 \RequirePackage{geometry}
+
+\ofoot*{}
+\ifoot*{}
+\cfoot*{}
+
 
 % ====
 % i18n
@@ -214,5 +235,8 @@
 		\vfill
 		\scriptsize\doclicenseThis
 	\end{titlepage}
-	\cleardoubleoddemptypage
+	% Keep page 2 empty even in single-sided layouts.
+	\thispagestyle{empty}
+	\null
+	\clearpage
 }
