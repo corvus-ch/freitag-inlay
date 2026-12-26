@@ -17,6 +17,13 @@ jobs:
         document: [bandplan, dotted, gridded, sota-log]
         format: [a5, a6, f26]
         language: [de, en]
+        include:
+          - document: bandplan
+            format: a7
+            language: de
+          - document: bandplan
+            format: a7
+            language: en
 
     steps:
       - name: Set up Git repository
