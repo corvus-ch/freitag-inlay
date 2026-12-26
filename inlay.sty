@@ -221,7 +221,8 @@
 \newcommand{\inlaySourceRevision}{\gitFirstTagDescribe~\DTMuse{inlayGitDateZ}}
 
 \addtokomafont{publishers}{\normalsize}
-\newcommand{\inlaytitlepage}[1]{
+% Use the starred form when the document supplies its own page 2.
+\NewDocumentCommand{\inlaytitlepage}{s m}{
 	\begin{titlepage}
 		\subject{\translate{Inlay Subject}}
 		\title{\translate{Inlay Title}}
@@ -235,8 +236,10 @@
 		\vfill
 		\scriptsize\doclicenseThis
 	\end{titlepage}
-	% Keep page 2 empty even in single-sided layouts.
-	\thispagestyle{empty}
-	\null
-	\clearpage
+	\IfBooleanF{#1}{
+		% Keep page 2 empty even in single-sided layouts.
+		\thispagestyle{empty}
+		\null
+		\clearpage
+	}
 }

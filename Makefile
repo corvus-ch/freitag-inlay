@@ -28,7 +28,7 @@ $(1).pdf: $(document).tex inlay.sty Makefile
 	$$(build_cmd) -jobname=$(1) -usepretex='\PassOptionsToPackage{$(format), $(language)}{inlay}' $$<
 
 $(1)-booklet.pdf: $(1).pdf build/$(1)-nup.pdf Makefile
-	$$(pdfjam_cmd) --rotateoversize true --paper a4paper -o $$@ -- $$< 1 build/$(1)-nup.pdf
+	$$(pdfjam_cmd) --rotateoversize true --paper a4paper -o $$@ -- $$< 1-2 build/$(1)-nup.pdf
 endef
 
 $(foreach format,$(formats), \
