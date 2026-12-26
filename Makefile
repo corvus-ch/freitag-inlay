@@ -4,6 +4,7 @@ MAKEFLAGS += --warn-undefined-variables
 # Internal variables
 build_cmd := latexmk -pdf -use-make --aux-directory=build
 pdfjam_cmd := pdfjam --vanilla
+nup_cmd := $(pdfjam_cmd) --noautoscale true --paper a4paper --nup 2x1 --landscape --signature 4 --twoside --shortedge
 
 formats=a5 a6 a7 f26
 documents=$(basename $(wildcard *.tex))
@@ -41,8 +42,17 @@ endef
 
 $(foreach format,$(formats), $(foreach language,$(languages), $(eval $(BUILD_RULE))))
 
+# Pair A7 cards on A5 before the usual two-up pass to get a 2x2 grid on A4.
+# Rotate alternate pairs so the backs line up when flipped on the short edge.
+build/%-pairs.pdf: %.pdf Makefile
+	$(pdfjam_cmd) --noautoscale true --paper a5paper --nup 1x2 --angle 90 --signature 4 --twoside --otheredge -o $@ -- $< 3-
+
+a7_nup := $(foreach language,$(languages),$(patsubst %,build/%-a7-$(language)-nup.pdf,$(documents)))
+$(a7_nup): build/%-nup.pdf: build/%-pairs.pdf Makefile
+	$(nup_cmd) -o $@ -- $<
+
 build/%-nup.pdf: %.pdf Makefile
-	$(pdfjam_cmd) --noautoscale true --nup 2x1 --landscape '--signature' 4 --twoside --shortedge -o $@ -- $< 3-
+	$(nup_cmd) -o $@ -- $< 3-
 
 %-booklet.pdf: %.pdf  build/%-nup.pdf Makefile
 	$(pdfjam_cmd) --rotateoversize true --paper a4paper -o $@ -- $< 1 build/$*-nup.pdf
