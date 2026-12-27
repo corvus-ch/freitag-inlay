@@ -19,6 +19,7 @@ jobs:
           - bandplan
           - dotted
           - gridded
+          - pa500
           - sota-log
 
     steps:
