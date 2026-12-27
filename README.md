@@ -10,6 +10,7 @@ Custom inlays inspired by the [Freitag F26 Agenda][f26].
 * Gridded: a rectangular gridded pattern similar to the one of the [Freitag F27 Refill][f27]
 * SOTA log: An amateur radio logbook for Summits on the Air.
 * Band plan: An amateur radio band plan aimed for Swiss operators.
+* PA500: a quick reference for the [PA500 RF Amplifier by Diy599][pa500].
 
 All inlays are available in **A5**, **A6**, and the special format used for the
 [Freitag F26 Agenda][f26]. Some documents are also usable as laminated field
@@ -58,3 +59,4 @@ This work is licensed under a
 [f27]: https://www.freitag.ch/de/f27r
 [puncher]: https://atoma.be/en/product/atoma-puncher/
 [releases]: https://codeberg.org/corvus-ch/freitag-inlay/releases
+[pa500]: https://diy599.net/products/pa500
