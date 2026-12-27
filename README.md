@@ -1,17 +1,18 @@
-# Notebook inlays
+# Notebook inlays and field reference cards
 
 [![CC BY-SA 4.0][cc-by-sa-shield]][cc-by-sa]
 
-Custom inlays inspired by the [Freitag F26 Agenda][f26].
+Custom inlays inspired by the [Freitag F26 Agenda][f26] evolving into a
+collection of field references for amateurradio.
 
-## Available inlays
+## Available documents
 
 * Dotted: 5 mm dotted
 * Gridded: a rectangular gridded pattern similar to the one of the [Freitag F27 Refill][f27]
 * SOTA log: An amateur radio logbook for Summits on the Air.
 * Band plan: An amateur radio band plan aimed for Swiss operators.
 
-All inlays are available in **A5**, **A6**, and the special format used for the
+All documents are available in **A5**, **A6**, and the special format used for the
 [Freitag F26 Agenda][f26]. Some documents are also usable as laminated field
 cards. Those are also available in A7. All formats support English and German.
 
