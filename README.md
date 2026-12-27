@@ -46,6 +46,44 @@ You will need:
    For binder inlays, stack the sheets in the right order and orientation,
    punch them and put them in your binder.
 
+## Building from source
+
+### Prerequisites
+
+* Git, GNU Make and [latexmk][latexmk]
+* A TeX Live installation including German language support and the extra fonts
+* [pdfjam][pdfjam] for the `-booklet` PDFs
+
+On Debian, install everything with:
+
+```sh
+sudo apt install git make latexmk \
+  texlive-latex-extra texlive-plain-generic \
+  texlive-lang-german texlive-fonts-extra texlive-extra-utils
+```
+### Build
+
+The documents are stamped with the git revision they were built from.
+After cloning, generate that information from the project root:
+
+```sh
+sh update-git-info.sh
+```
+
+Without it, the build fails with `Undefined control sequence` at `\THEDAY`.
+
+The stamp does not update by itself. Either run the script again after new
+commits, or install it as a git hook:
+
+```sh
+for hook in post-commit post-checkout post-merge; do
+  install -m 755 update-git-info.sh ".git/hooks/$hook"
+done
+```
+
+`make` does not notice a changed stamp. Use `make -B` to rebuild documents that
+are otherwise up to date.
+
 This work is licensed under a
 [Creative Commons Attribution-ShareAlike 4.0 International License][cc-by-sa].
 
@@ -58,3 +96,5 @@ This work is licensed under a
 [f27]: https://www.freitag.ch/de/f27r
 [puncher]: https://atoma.be/en/product/atoma-puncher/
 [releases]: https://codeberg.org/corvus-ch/freitag-inlay/releases
+[latexmk]: https://ctan.org/pkg/latexmk
+[pdfjam]: https://github.com/pdfjam/pdfjam
