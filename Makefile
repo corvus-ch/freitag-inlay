@@ -15,12 +15,14 @@ a7_exclude = dotted gridded sota-log
 a7_documents := $(filter-out $(a7_exclude),$(documents))
 
 # Rules and targets
-.PHONY: all $(documents) $(formats) $(languages)
+.PHONY: all $(documents) $(formats) $(languages) \
+	$(document)-$(format) $(document)-$(language)
 all:
 
 # Register each supported document, format and language under all its targets.
 define BUILD_RULE
-all $(document) $(format) $(language): $(1)-booklet.pdf
+all $(document) $(format) $(language) \
+  $(document)-$(format) $(document)-$(language): $(1)-booklet.pdf
 
 $(1).pdf: $(document).tex inlay.sty Makefile
 	$$(build_cmd) -jobname=$(1) -usepretex='\PassOptionsToPackage{$(format), $(language)}{inlay}' $$<
