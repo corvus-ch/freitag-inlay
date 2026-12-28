@@ -20,8 +20,7 @@ all:
 
 # Register each supported document, format and language under all its targets.
 define BUILD_RULE
-all: $(1)-booklet.pdf
-$(document) $(format) $(language): $(1).pdf
+all $(document) $(format) $(language): $(1)-booklet.pdf
 
 $(1).pdf: $(document).tex inlay.sty Makefile
 	$$(build_cmd) -jobname=$(1) -usepretex='\PassOptionsToPackage{$(format), $(language)}{inlay}' $$<
